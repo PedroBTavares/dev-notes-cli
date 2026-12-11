@@ -1,4 +1,4 @@
-import fs, { readFileSync } from "node:fs";       //trabalha com arquivos
+import fs from "node:fs";       //trabalha com arquivos
 import path from "node:path";   //trabalha com caminhos
 import { EOL } from "node:os";  //quebra de linha em diferentes sistemas
 
