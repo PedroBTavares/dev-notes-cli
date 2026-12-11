@@ -9,6 +9,9 @@ switch(command){
     case "--list":
         list();        
         break;
+    case "--search-section":
+        searchSection();
+        break;
     default:
         exibInstructions();
         break;
