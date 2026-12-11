@@ -1,12 +1,9 @@
 import { EOL } from "node:os";
 import fs from "node:fs";       //trabalha com arquivos
 
-import { pathNotes, author } from "./constants.js";
+import { pathNotes, author, pathInstructions } from "./constants.js";
 
 const noteContent = process.argv[3];
-
-const argumentFunctions = {add, list}
-export default argumentFunctions;
 
 export function add(){
     if(!Boolean(noteContent)){
@@ -29,4 +26,8 @@ export function list(){
 
     console.log(fs.readFileSync(pathNotes, "utf-8"));
     //exibe as notas
+}
+
+export function exibInstructions(){
+    console.log(fs.readFileSync(pathInstructions, "utf-8"));
 }

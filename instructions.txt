@@ -1,0 +1,9 @@
+O DevNotes é uma apliacação de registro de anotações em linha de comando.
+
+Para utilizar este programa insira um dos argumentos: "--add", "--list"
+
+--add: Salva uma anotação. Para usá-lo escreva:
+node dev-notes.js --add "Conteúdo da anotação"
+
+--list: Exibe todas as suas anotações. Para usá-lo escreva:
+node dev-notes.js --list
