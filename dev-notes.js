@@ -1,36 +1,15 @@
-import fs from "node:fs";       //trabalha com arquivos
-import path from "node:path";   //trabalha com caminhos
 import { EOL } from "node:os";  //quebra de linha em diferentes sistemas
 
-const pathNotes = path.join(import.meta.dirname, "notes.txt");  //caminho do arquivo de texto
+import { add, list } from "./argument-functions.js";
 
-const author = process.env.USERNAME;    //usuário que escreveu a nota
-
-const [command, noteContent] = process.argv.slice(2); //argumentos
+const command = process.argv[2]; //argumentos
 
 switch(command){
     case "--add":
-        if(!Boolean(noteContent)){
-            console.log("Não há nenhuma anotação para salvar.");
-            break;
-        }   //exibe erro
-
-        const date = new Date().toLocaleString("pt-br");
-        const lineNote = `[${date}] (${author}): ${noteContent}` + EOL;
-        fs.appendFileSync(pathNotes, lineNote, "utf-8");
-        console.log("Sua anotação foi salva.");
-        //salva nota
-
+        add();
         break;
     case "--list":
-        if(!fs.existsSync(pathNotes)){
-            console.log("Ainda não existe nenhuma anotação salva.");
-            break;
-        }   //exibe erro
-
-        console.log(fs.readFileSync(pathNotes, "utf-8"));
-        //exibe as notas
-        
+        list();        
         break;
     default:
         console.log(
