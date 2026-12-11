@@ -1,4 +1,4 @@
-import { add, exibInstructions, list } from "./argument-functions.js";
+import { add, searchSection, exibInstructions, list } from "./argument-functions.js";
 
 const command = process.argv[2]; //argumentos
 
