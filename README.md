@@ -6,7 +6,7 @@ Seu objetivo é auxiliar no registro de anotações.
 
 ## Como usar
 
-Para utilizar este programa insira um dos argumentos: "--add" ou "--list"
+Para utilizar este programa insira um dos argumentos: "--add", "--list" ou "--search-section"
 
 ---
 
@@ -17,3 +17,7 @@ Para utilizar este programa insira um dos argumentos: "--add" ou "--list"
 - --list: Exibe todas as suas anotações. Para usá-lo escreva:
 
     `node dev-notes.js --list`
+
+- --search-section: Exibe as anotações que incluem o trecho buscado. Para usá-lo escreva:
+
+    `node dev-notes.js --search-section "trecho buscado"`
