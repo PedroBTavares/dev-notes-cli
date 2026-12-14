@@ -1,12 +1,19 @@
 O DevNotes é uma apliacação de registro de anotações em linha de comando.
 
-Para utilizar este programa insira um dos argumentos: "--add", "--list"
+Para utilizar este programa insira um dos argumentos:
+--add, --list, --search-section ou --export
 
---add: Salva uma anotação. Para usá-lo escreva:
+--add: Salva uma anotação. Para usá-lo, escreva:
 node dev-notes.js --add "Conteúdo da anotação"
 
---list: Exibe todas as suas anotações. Para usá-lo escreva:
+--list: Exibe todas as suas anotações. Para usá-lo, escreva:
 node dev-notes.js --list
 
---search-section: Exibe as anotações que incluem o trecho buscado. Para usá-lo escreva:
+--search-section: Exibe as anotações que incluem o trecho buscado. Para usá-lo, escreva:
 node dev-notes.js --search-section "trecho buscado"
+
+--export: Exporta as anotações para um arquivo JSON.
+Para salvar o arquivo no caminho padrão (pasta de downloads), escreva:
+node dev-notes.js --export
+Para salvar o arquivo em um caminho personalizado, escreva:
+node dev-notes.js --export "coloque/o caminho/desejado/aqui"
