@@ -1,4 +1,5 @@
 import path from "node:path";   //trabalha com caminhos
+import { homedir } from "node:os";
 
 
 const pathNotes = path.join(import.meta.dirname, "notes.txt"); 
@@ -13,6 +14,10 @@ const author = process.env.USERNAME;
 export {author};
 //usuário que escreveu a anotação
 
-const dateLength = 22;
-export {dateLength};
-//Número de carateres que a data ocupa na anotação
+const dateTimeLength = 22;
+export {dateTimeLength};
+//número de carateres que a data ocupa na anotação
+
+const pathDownloads = path.join(homedir(), "Downloads");
+export {pathDownloads};
+//caminho da pasta de downloads do usuário
