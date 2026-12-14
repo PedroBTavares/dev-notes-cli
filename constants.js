@@ -11,4 +11,8 @@ export {pathInstructions};
 
 const author = process.env.USERNAME;
 export {author};
-//usuário que escreveu a nota
+//usuário que escreveu a anotação
+
+const dateLength = 22;
+export {dateLength};
+//Número de carateres que a data ocupa na anotação

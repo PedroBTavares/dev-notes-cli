@@ -1,7 +1,7 @@
 import { EOL } from "node:os";  //quebra de linha
 import fs from "node:fs";       //trabalha com arquivos
 
-import { pathNotes, author, pathInstructions } from "./constants.js";
+import { pathNotes, author, pathInstructions, dateLength } from "./constants.js";
 
 export function add(){
     const noteContent = process.argv[3];
@@ -51,7 +51,10 @@ export function searchSection(){
 
     const findedNotes = [];
     for(const note of allNotes){
-        let noteContent = note.slice(27 + author.length);
+        let noteContent = note.slice(dateLength);
+        const indexEndInfo = noteContent.indexOf(":");
+        noteContent = noteContent.slice(indexEndInfo + 2);
+
         if(noteContent.includes(noteSection)){
             findedNotes.push(note);
         }
