@@ -7,3 +7,6 @@ node dev-notes.js --add "Conteúdo da anotação"
 
 --list: Exibe todas as suas anotações. Para usá-lo escreva:
 node dev-notes.js --list
+
+--search-section: Exibe as anotações que incluem o trecho buscado. Para usá-lo escreva:
+node dev-notes.js --search-section "trecho buscado"
