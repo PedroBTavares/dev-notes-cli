@@ -1,7 +1,9 @@
 import { EOL } from "node:os";  //quebra de linha
 import fs from "node:fs";       //trabalha com arquivos
+import path from "node:path";
 
-import { pathNotes, author, pathInstructions, dateLength } from "./constants.js";
+import { pathNotes, author, pathInstructions, dateTimeLength, pathDownloads } from "./constants.js";
+import { getNotes } from "./utils.js";
 
 export function add(){
     const noteContent = process.argv[3];
@@ -45,13 +47,11 @@ export function searchSection(){
         return;
     }   //exibe erro
 
-    const fileNotes = fs.readFileSync(pathNotes, "utf-8");
-    const allNotes = fileNotes.split(/\r?\n/);
-    //pega e separa as anotações
+    const allNotes = getNotes(); //pega e separa as anotações
 
     const findedNotes = [];
     for(const note of allNotes){
-        let noteContent = note.slice(dateLength);
+        let noteContent = note.slice(dateTimeLength);
         const indexEndInfo = noteContent.indexOf(":");
         noteContent = noteContent.slice(indexEndInfo + 2);
 
@@ -68,4 +68,45 @@ export function searchSection(){
             console.log(note);
         }
     }   //exibe as anotações encontradas
+}
+
+export function exportJSON(){
+    const pathExport = Boolean(process.argv[3]) ? process.argv[3] : pathDownloads;
+
+    try {
+        if(!fs.existsSync(pathNotes)){
+            console.log("Ainda não existe nenhuma anotação salva.");
+            return;
+        }
+        
+        if(!fs.existsSync(pathExport)){
+            console.log("O caminho para exportação: \"" + pathExport + "\" não existe.");
+            return;
+        }
+
+        const allNotes = getNotes();
+
+        const notesJS = [];
+        for(const note of allNotes){
+            const noteAuthorContent = note.slice(dateTimeLength + 2);
+            const indexEndInfo = noteAuthorContent.indexOf(":");
+
+            notesJS.push({
+                dateTime: note.slice(0, dateTimeLength),
+                author: noteAuthorContent.slice(0, indexEndInfo-1),
+                content: noteAuthorContent.slice(indexEndInfo+2)
+            })
+        }
+        notesJS.splice(notesJS.length-1, 1);
+
+        const fileJSON = JSON.stringify(notesJS);
+        const fileName = "notes-" + crypto.randomUUID() + ".json";
+
+        const pathFileExport = path.join(pathExport, fileName);
+        fs.writeFileSync(pathFileExport, fileJSON, "utf-8");
+
+        console.log(`O arquivo: ${EOL + fileName + EOL}foi criado na pasta: ${EOL + pathExport}`);
+    } catch (error) {
+        console.log("Erro ao exportar o arquivo para o caminho: " + pathExport + EOL + error)
+    }
 }
