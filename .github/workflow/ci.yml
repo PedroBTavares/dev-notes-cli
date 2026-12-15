@@ -1,0 +1,24 @@
+name: CI DevNotes 
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download source code
+        uses: actions/checkout@v4
+      - name: config node
+        uses: setup-node@v4
+        with:
+          node-version: '20'
+      - name: dependencies install
+        run: npm install
+      - name: test execution
+        run: npm start
+
+steps:
