@@ -20,5 +20,3 @@ jobs:
         run: npm install
       - name: test execution
         run: npm start
-
-steps:
